@@ -141,6 +141,12 @@ void AMyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 
 	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Green, TEXT("SetupInputAction ok"));
 }
+
+void AMyCharacter::GetShot()
+{
+	GEngine->AddOnScreenDebugMessage(-1, 1.f, FColor::Orange, TEXT("Player Get shot!"));
+}
+
 void AMyCharacter::Look(const FInputActionValue& InputActionValue) {
 	FVector2D LookVector = InputActionValue.Get<FVector2D>();
 	AddControllerYawInput(LookVector.X);
@@ -149,8 +155,6 @@ void AMyCharacter::Look(const FInputActionValue& InputActionValue) {
 
 void AMyCharacter::Move(const FInputActionValue& InputActionValue)
 {
-	//GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("MOVE++"));
-	//UE_LOG(LogTemp, Log, TEXT("MOVE++"));
 
 	FVector2d MovementVector = InputActionValue.Get<FVector2D>();
 	if (!IsValid(Controller)) {
