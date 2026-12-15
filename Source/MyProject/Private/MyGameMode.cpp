@@ -2,6 +2,9 @@
 
 
 #include "MyGameMode.h"
+#include "Kismet/GameplayStatics.h"
+#include "TimerManager.h"
+#include "Engine/World.h"
 
 AMyGameMode::AMyGameMode()
 {
@@ -15,6 +18,45 @@ AMyGameMode::AMyGameMode()
 			GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("NO CARGA BP_CHAR"));
 	}
 
+}
+
+void AMyGameMode::HandlePlayerDied()
+{
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(-1, TimeToRestart, FColor::Red, TEXT("Has muerto. Reiniciando nivel..."));
+	}
+
+	if (UWorld* World = GetWorld())
+	{
+		if (TimeToRestart <= 0.0f)
+		{
+			RestartCurrentLevel();
+			return;
+		}
+
+		World->GetTimerManager().SetTimer(
+			RestartTimerHandle,
+			this,
+			&AMyGameMode::RestartCurrentLevel,
+			TimeToRestart,
+			false
+		);
+	}
+}
+
+void AMyGameMode::TriggerVictory(const FText& VictoryMessage)
+{
+	OnGameVictory(VictoryMessage);
+}
+
+void AMyGameMode::RestartCurrentLevel()
+{
+	if (UWorld* World = GetWorld())
+	{
+		const FName CurrentLevelName(*UGameplayStatics::GetCurrentLevelName(World, true));
+		UGameplayStatics::OpenLevel(World, CurrentLevelName);
+	}
 }
 
 

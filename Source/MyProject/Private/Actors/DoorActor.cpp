@@ -48,5 +48,3 @@ void ADoorActor::Tick(float DeltaTime)
 
 	SetActorLocation(NewLocation);
 }
-
-

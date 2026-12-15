@@ -17,6 +17,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/GunComponent.h"
 #include "Interactuable.h"
+#include "MyGameMode.h"
 
 // Sets default values
 AMyCharacter::AMyCharacter()
@@ -145,6 +146,13 @@ void AMyCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompone
 void AMyCharacter::GetShot()
 {
 	GEngine->AddOnScreenDebugMessage(-1, 1.f, FColor::Orange, TEXT("Player Get shot!"));
+	if (AMyGameMode* GM = GetWorld()->GetAuthGameMode<AMyGameMode>())
+	{
+		GM->HandlePlayerDied();
+	}
+	else {
+		GEngine->AddOnScreenDebugMessage(-1, 1.f, FColor::Red, TEXT("My Game mode not found"));
+	}
 }
 
 void AMyCharacter::Look(const FInputActionValue& InputActionValue) {
@@ -173,7 +181,7 @@ void AMyCharacter::Move(const FInputActionValue& InputActionValue)
 void AMyCharacter::Interact()
 {
 
-	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Orange, TEXT("Interact pressed"));
+	GEngine->AddOnScreenDebugMessage(-1, 1.f, FColor::Orange, TEXT("Interact pressed"));
 
 	FVector StartLocation;
 	FRotator Rotation;
@@ -199,7 +207,7 @@ void AMyCharacter::Interact()
 void AMyCharacter::Shoot()
 {
 	// Mensaje temporal de depuración para confirmar el disparo
-	GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Orange, TEXT("Shoot!"));
+	// GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Orange, TEXT("Shoot!"));
 	UE_LOG(LogTemp, Warning, TEXT("Disparo ejecutado"));
 
 	GunComponent->Fire(FireSceneComponent);
@@ -216,7 +224,7 @@ void AMyCharacter::Shoot()
 
 void AMyCharacter::StopShooting()
 {
-	GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Yellow, TEXT("Stop shooting"));
+	// GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Yellow, TEXT("Stop shooting"));
 	bIsFiring = false;
 }
 

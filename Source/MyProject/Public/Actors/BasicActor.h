@@ -17,10 +17,14 @@ public:
 
 	void GetHit();
 	virtual void Tick(float DeltaTime) override;
+	
+	
 
 protected:
-	// Called when the game starts or when spawned
+
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+
 
 	float life = 100.0f;
 	float lifePerHit = 35.0f;
@@ -32,9 +36,11 @@ protected:
 	float timeInHitState = 0.5f;
 	float timeSinceLastHit = 999.f;
 
-
-
 	void SetMatToRed();
 	void ResetMat();
+
+private:
+	const int TOTAL_CANS = 4;
+	static int RemainingCans;
 	
 };

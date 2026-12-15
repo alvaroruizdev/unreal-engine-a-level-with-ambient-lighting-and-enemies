@@ -36,12 +36,12 @@ void UGunComponent::Fire(USceneComponent* FirePosComponent)
 				if (BasicActor)
 				{
 					BasicActor->GetHit();
-					GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Green, FString::Printf(TEXT("Basic Actor Disparado: %s"), *BasicActor->GetName()));
+					GEngine->AddOnScreenDebugMessage(-1, 3.0f, FColor::Orange, FString::Printf(TEXT("Basic shootable Disparado: %s"), *BasicActor->GetName()));
 				}
 				else
 				{
 					// Si es otro tipo de actor normal
-					GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Orange, FString::Printf(TEXT("Hitting Actor: %s"), *HitActor->GetName()));
+					GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Yellow, FString::Printf(TEXT("Hitting Actor: %s"), *HitActor->GetName()));
 				}
 
 				/*GEngine->AddOnScreenDebugMessage(-1, 10.0f, FColor::Orange, FString::Printf(TEXT("Hitting Actor: %s, Impact Point: %s, Impact Normal: %s"),
