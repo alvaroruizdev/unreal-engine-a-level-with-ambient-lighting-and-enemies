@@ -34,6 +34,8 @@ public:
 	AMyCharacter();
 
 	bool bIsFiring;
+	bool bIsDead;
+	bool bHasWon;
 
 	UCameraComponent* GetPlayerCameraComponent() const
 	{

@@ -45,7 +45,8 @@ void UMyCharacterAnimInstance::NativeUpdateAnimation(float DeltaSeconds)
 	if (IsValid(MyCharacter))
 	{
 		IsFiringCmasmas = MyCharacter->bIsFiring;
-
+		HasDiedCmasCmas = MyCharacter->bIsDead;
+		HasWonCmasCmas = MyCharacter->bHasWon;
 		XRotatorCmasmas = - MyCharacter->GetPlayerCameraComponent()->GetComponentRotation().Pitch;
 	}
 

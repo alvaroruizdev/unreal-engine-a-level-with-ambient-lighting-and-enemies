@@ -41,6 +41,12 @@ protected:
 	bool IsFiringCmasmas = false;
 
 	UPROPERTY(BlueprintReadOnly);
+	bool HasDiedCmasCmas = false;
+
+	UPROPERTY(BlueprintReadOnly);
+	bool HasWonCmasCmas = false;
+
+	UPROPERTY(BlueprintReadOnly);
 	float XRotatorCmasmas = 0;
 
 public:

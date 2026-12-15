@@ -66,10 +66,9 @@ void AMyCharacter::OnConstruction(const FTransform& Transform)
 void AMyCharacter::BeginPlay()
 {
 	Super::BeginPlay();
-
-	
-	// Mensaje en el log de Unreal
-	UE_LOG(LogTemp, Warning, TEXT("Hola desde el log de Unreal"));
+	bIsFiring = false;
+	bHasWon = false;
+	bIsDead = false;
 
 	// Añadir controller
 	APlayerController* PlayerController =
@@ -148,6 +147,11 @@ void AMyCharacter::GetShot()
 	GEngine->AddOnScreenDebugMessage(-1, 1.f, FColor::Orange, TEXT("Player Get shot!"));
 	if (AMyGameMode* GM = GetWorld()->GetAuthGameMode<AMyGameMode>())
 	{
+		bIsDead = true;
+		if (APlayerController* PC = Cast<APlayerController>(GetController()))
+		{
+			DisableInput(PC);
+		}
 		GM->HandlePlayerDied();
 	}
 	else {

@@ -20,8 +20,10 @@ class MYPROJECT_API AMyGameMode : public AGameModeBase
 public:
 	AMyGameMode();
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "GameFlow", meta = (ClampMin = "0.0"))
-	float TimeToRestart = 1.5f;
+	
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "GameFlow")
+	float TimeToRestart = 4.f;
 
 	UFUNCTION(BlueprintCallable, Category = "GameFlow")
 	void HandlePlayerDied();
@@ -36,7 +38,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "GameFlow")
 	void RestartCurrentLevel();
 
+
 private:
+	void RestartAfterSomeTime();
 	FTimerHandle RestartTimerHandle;
 
 	
