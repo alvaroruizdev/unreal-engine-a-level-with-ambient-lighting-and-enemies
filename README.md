@@ -1,5 +1,7 @@
 # Ejercicio 3 Unreal Engine
 
+Nota: clonar el repositorio con `git clone --depth=1` puede ahorrar algo de espacio en disco.
+
 En este ejercicio hemos implementado:
 
 - Escenario con blocking, *foliage* y *terrain* básicos y elementos de fab: se han usado los assets de [Junkyard by Quixel Megascans](https://www.fab.com/listings/a984aac1-d20f-4232-8ce8-212e1695aaf6?lang=es-es)
