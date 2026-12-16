@@ -19,6 +19,8 @@ void AAmbientManager::BeginPlay()
 {
 	Super::BeginPlay();
 
+	if (!Enabled) return;
+
 	ResolveSceneReferences();
 
 	if (DirectionalLightActor)
@@ -56,10 +58,10 @@ void AAmbientManager::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if (DayLength <= KINDA_SMALL_NUMBER)
-	{
-		return;
-	}
+	if (!Enabled) return;
+
+	if (DayLength <= KINDA_SMALL_NUMBER) return;
+	
 
 	ElapsedCycleTime += DeltaTime;
 

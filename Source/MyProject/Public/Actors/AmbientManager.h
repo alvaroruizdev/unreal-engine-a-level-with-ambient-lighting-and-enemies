@@ -22,6 +22,8 @@ public:
 protected:
 	virtual void BeginPlay() override;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Ambient")
+	bool Enabled = true;
 	// --- Referencias de escena ---
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Ambient|DayCycle")
 	TObjectPtr<ADirectionalLight> DirectionalLightActor;

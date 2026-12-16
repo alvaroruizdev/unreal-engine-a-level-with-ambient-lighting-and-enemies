@@ -25,14 +25,15 @@ protected:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
-
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Can")
 	float life = 100.0f;
+
 	float lifePerHit = 35.0f;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Can")
 	UStaticMeshComponent* MeshComp;
 
-	UPROPERTY(EditAnywhere, Category = "Hit Effect")
+	UPROPERTY(EditAnywhere, Category = "Can")
 	float timeInHitState = 0.5f;
 	float timeSinceLastHit = 999.f;
 
