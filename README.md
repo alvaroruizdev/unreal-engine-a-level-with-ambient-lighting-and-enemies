@@ -12,4 +12,4 @@ En este ejercicio hemos implementado:
 
 - El jugador gana si llega a la bandera final, pierde si es alcanzado por la torreta.
 
-![Video explicativo](./Media/VideoPractica3.mp4.mov)
+[![Video explicativo](https://img.youtube.com/vi/0uxtdrrlTxE/hqdefault.jpg)](https://www.youtube.com/watch?v=0uxtdrrlTxE)
